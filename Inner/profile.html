@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Page</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: #f3f4f7;
+        padding-bottom: 40px;
+      }
+      .container {
+        width: 85%;
+        margin: 20px auto;
+      }
+      @media (max-width: 700px) {
+        .container {
+          width: 95%;
+        }
+      }
+
+      /* ===== PAGE CLOSE BUTTON ===== */
+      .page-close-btn {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: #ff4d4d;
+        color: white;
+        border: none;
+        font-size: 22px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 9999;
+        font-weight: bold;
+      }
+      .page-close-btn:hover {
+        background: #d90000;
+      }
+
+      .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 18px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        position: relative;
+      }
+
+      .section-title {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #2a66f5;
+        font-weight: 600;
+      }
+
+      .edit-btn {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        padding: 6px 12px;
+        background: #2a66f5;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      label {
+        display: block;
+        font-weight: 500;
+        font-size: 14px;
+        color: #444;
+        margin-top: 8px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-top: 6px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        background: #efefef;
+        color: #444;
+      }
+      textarea {
+        height: 80px;
+      }
+
+      .profile-header {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .profile-pic {
+        width: 100px;
+        height: 100px;
+        background: #dcdcdc;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #ccc;
+        font-size: 40px;
+        color: #555;
+      }
+      .profile-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .upload-btn,
+      .small-btn {
+        padding: 7px 14px;
+        background: #2a66f5;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        display: none;
+      }
+      .small-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .file-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      .file-display {
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #f7f7f7;
+        border: 1px solid #e0e0e0;
+        font-size: 14px;
+        color: #333;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ===== CLOSE PAGE BUTTON ===== -->
+    <button class="page-close-btn" onclick="goHome()">✖</button>
+
+    <div class="container">
+      <div class="card">
+        <div class="section-title">Profile Overview</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <div class="profile-header">
+          <div style="text-align: center">
+            <div class="profile-pic">
+              <img
+                class="profile-img"
+                src="https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png"
+                alt="P"
+              />
+            </div>
+            <input
+              type="file"
+              class="profile-upload"
+              accept="image/*"
+              style="display: none"
+              disabled
+            />
+            <button
+              class="upload-btn"
+              onclick="this.previousElementSibling.click()"
+            >
+              Change Photo
+            </button>
+          </div>
+          <div style="flex: 1">
+            <label>Full Name</label>
+            <input type="text" value="Bunty's Team" readonly />
+            <label>Description</label>
+            <textarea readonly>
+Motivated computer science student seeking tech career opportunities.</textarea
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Basic Details</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <label>Gender</label>
+        <input type="text" value="Male" readonly />
+        <label>City</label>
+        <input type="text" value="Hyderabad" readonly />
+        <label>Date of Birth</label>
+        <input type="date" value="2002-05-12" readonly />
+        <label>Email</label>
+        <input type="email" value="buntys@example.com" readonly />
+        <label>Phone Number</label>
+        <input type="text" value="9876543210" readonly />
+      </div>
+
+      <div class="card">
+        <div class="section-title">Career Preferences</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <label>Desired Job Type</label>
+        <input type="text" value="Full-time Software Developer" readonly />
+        <label>Work Availability</label>
+        <input type="text" value="Immediate" readonly />
+      </div>
+
+      <div class="card">
+        <div class="section-title">Education</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <label>10th Details</label>
+        <input type="text" value="ZPHS School | 2017 | 92%" readonly />
+        <label>Intermediate Details</label>
+        <input
+          type="text"
+          value="Narayana Junior College | 2019 | 89%"
+          readonly
+        />
+        <label>Degree Details</label>
+        <input
+          type="text"
+          value="B.Tech CSE | JNTU | 2023 | 8.2 CGPA"
+          readonly
+        />
+      </div>
+
+      <div class="card">
+        <div class="section-title">Profile Summary</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>
+Dedicated learner with strong interest in software development and cloud technologies.</textarea
+        >
+      </div>
+
+      <div class="card">
+        <div class="section-title">Key Skills</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>
+Java, HTML, CSS, JavaScript, SQL, Bootstrap, ReactJS</textarea
+        >
+      </div>
+
+      <div class="card">
+        <div class="section-title">Languages</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>English, Telugu, Hindi, Tamil</textarea>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Internships</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>
+Intern at Infoz IT Solutions (Java Developer)</textarea
+        >
+      </div>
+
+      <div class="card">
+        <div class="section-title">Projects</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>
+Library Management System, Portfolio Website</textarea
+        >
+      </div>
+
+      <div class="card">
+        <div class="section-title">Accomplishments</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>Certified Java Developer, Hackathon Winner</textarea>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Competitive Exams</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <textarea readonly>Prepared for SSC & RRB Exams</textarea>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Academic Achievement</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <label>Describe Achievement</label>
+        <textarea readonly>
+Gold medal in University Coding Contest (2022)</textarea
+        >
+        <label>Uploaded Achievement File</label>
+        <div class="file-row">
+          <div class="file-display">certificate-coding-contest.pdf</div>
+          <input
+            type="file"
+            class="file-upload"
+            accept=".pdf,.jpg,.png"
+            disabled
+          />
+          <button
+            class="small-btn"
+            onclick="this.previousElementSibling.click()"
+          >
+            Upload File
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Resume</div>
+        <button class="edit-btn" onclick="toggleEdit(this)">Edit</button>
+        <label>Uploaded Resume</label>
+        <div class="file-row">
+          <div class="file-display">Bunty's_Resume.pdf</div>
+          <input
+            type="file"
+            class="file-upload"
+            accept=".pdf,.doc,.docx"
+            disabled
+          />
+          <button
+            class="small-btn"
+            onclick="this.previousElementSibling.click()"
+          >
+            Upload Resume
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      function goHome() {
+        window.location.href = "/Home/home.html"; // change your home page here
+      }
+
+      function toggleEdit(btn) {
+        const card = btn.parentElement;
+        const fields = card.querySelectorAll(
+          "input:not([type=file]), textarea"
+        );
+        const fileInputs = card.querySelectorAll("input[type=file]");
+        const fileBtns = card.querySelectorAll(".upload-btn, .small-btn");
+        const editing = btn.textContent === "Save";
+
+        if (!editing) {
+          fields.forEach((f) => {
+            f.removeAttribute("readonly");
+            f.style.background = "#fff";
+          });
+          fileInputs.forEach((fi) => fi.removeAttribute("disabled"));
+          fileBtns.forEach((b) => (b.style.display = "inline-block"));
+          btn.textContent = "Save";
+        } else {
+          fields.forEach((f) => {
+            f.setAttribute("readonly", true);
+            f.style.background = "#efefef";
+          });
+          fileInputs.forEach((fi) => fi.setAttribute("disabled", true));
+          fileBtns.forEach((b) => (b.style.display = "none"));
+          btn.textContent = "Edit";
+        }
+      }
+
+      document.querySelectorAll(".profile-upload").forEach((up) => {
+        up.addEventListener("change", function () {
+          const img = this.parentElement.querySelector(".profile-img");
+          if (this.files[0]) img.src = URL.createObjectURL(this.files[0]);
+        });
+      });
+
+      document.querySelectorAll(".file-upload").forEach((up) => {
+        up.addEventListener("change", function () {
+          const display = this.parentElement.querySelector(".file-display");
+          if (this.files[0]) display.textContent = this.files[0].name;
+        });
+      });
+    </script>
+  </body>
+</html>
