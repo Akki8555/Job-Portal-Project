@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Portal - Registration (Landscape Form)</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: #fff;
+            padding: 36px;
+            width: 95%;
+            max-width: 1300px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 300px 300px 300px;
+            gap: 30px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .full-width {
+            grid-column: span 3;
+        }
+
+        .full-width h3 {
+            margin-top: 6px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #007bff;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 40px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .login-link a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .container {
+                padding: 24px;
+            }
+            button { margin-top: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Job Portal Registration</h2>
+
+        <form>
+            <div class="grid">
+
+                <!-- Basic Info -->
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required />
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required />
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="Enter phone number" required />
+                </div>
+
+                <div>
+                    <label>Password</label>
+                    <input type="password" placeholder="Create password" required />
+                </div>
+
+                <div>
+                    <label>Register As</label>
+                    <select required>
+                        <option value="">Select role</option>
+                        <option value="jobseeker">Job Seeker</option>
+                        <option value="employer">Employer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Profile Photo</label>
+                    <input type="file" accept="image/*" required />
+                </div>
+
+                <div>
+                    <label>Upload Resume</label>
+                    <input type="file" accept=".pdf,.doc,.docx" required />
+                </div>
+
+                <!-- Education Section -->
+                <div class="full-width">
+                    <h3>Education Details</h3>
+                </div>
+
+                <!-- 10th -->
+                <div>
+                    <label>10th - School Name</label>
+                    <input type="text" placeholder="Enter school name" required />
+                </div>
+
+                <div>
+                    <label>10th Board</label>
+                    <select required>
+                        <option value="">Select board</option>
+
+                        <!-- 10th Boards -->
+                        <option value="CBSE">Central Board of Secondary Education (CBSE)</option>
+                        <option value="ICSE">Indian Certificate of Secondary Education (ICSE)</option>
+                        <option value="NIOS">National Institute of Open Schooling (NIOS)</option>
+
+                        <option value="BSEAP">Board of Secondary Education Andhra Pradesh (BSEAP)</option>
+                        <option value="BSET">Board of Secondary Education Telangana (BSET)</option>
+                        <option value="TNBSE">Tamil Nadu Board of Secondary Education (TNBSE)</option>
+                        <option value="KSEEB">Karnataka Secondary Education Examination Board (KSEEB)</option>
+                        <option value="KBPE">Kerala Board of Public Examination (KBPE)</option>
+                        <option value="MSBSHSE">Maharashtra State Board (MSBSHSE)</option>
+                        <option value="GSEB">Gujarat Secondary and Higher Secondary Education Board (GSEB)</option>
+                        <option value="RBSE">Rajasthan Board of Secondary Education (RBSE)</option>
+                        <option value="MPBSE">Madhya Pradesh Board (MPBSE)</option>
+                        <option value="UPMSP">Uttar Pradesh Board (UPMSP)</option>
+                        <option value="BSEB">Bihar School Examination Board (BSEB)</option>
+                        <option value="WBBSE">West Bengal Board (WBBSE)</option>
+                        <option value="BSEO">Board of Secondary Education Odisha (BSE Odisha)</option>
+                        <option value="PSEB">Punjab School Education Board (PSEB)</option>
+                        <option value="HBSE">Haryana Board (HBSE)</option>
+                        <option value="JAC">Jharkhand Academic Council (JAC)</option>
+                        <option value="CGBSE">Chhattisgarh Board (CGBSE)</option>
+                        <option value="SEBA">Board of Secondary Education Assam (SEBA)</option>
+                        <option value="UBSE">Uttarakhand Board (UBSE)</option>
+                        <option value="HPBOSE">Himachal Pradesh Board (HPBOSE)</option>
+                        <option value="JKBOSE">Jammu & Kashmir Board (JKBOSE)</option>
+                        <option value="GBSHSE">Goa Board (GBSHSE)</option>
+                        <option value="TBSE">Tripura Board (TBSE)</option>
+                        <option value="BSEM">Board of Secondary Education Manipur (BSEM)</option>
+                        <option value="MBOSE">Meghalaya Board (MBOSE)</option>
+                        <option value="NBSE">Nagaland Board (NBSE)</option>
+                        <option value="MBSE">Mizoram Board (MBSE)</option>
+                        <option value="SBSE">Sikkim Board (SBSE)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>10th (%)</label>
+                    <input type="text" placeholder="Enter percentage" required />
+                </div>
+
+                <!-- Inter -->
+                <div>
+                    <label>Inter - College Name</label>
+                    <input type="text" placeholder="Enter inter college name" required />
+                </div>
+
+                <div>
+                    <label>Inter Board</label>
+                    <select required>
+                        <option value="">Select board</option>
+
+                        <!-- Intermediate Boards -->
+                        <option value="CBSE">Central Board of Secondary Education (CBSE)</option>
+                        <option value="CISCE">Council for the Indian School Certificate Examinations – ISC</option>
+                        <option value="NIOS">National Institute of Open Schooling (NIOS)</option>
+
+                        <option value="BIEAP">Board of Intermediate Education Andhra Pradesh (BIEAP)</option>
+                        <option value="TSBIE">Telangana State Board of Intermediate Education (TSBIE)</option>
+                        <option value="TNHSE">Tamil Nadu Board of Higher Secondary Education</option>
+                        <option value="PUC">Karnataka Pre-University Board (PUC)</option>
+                        <option value="KBHSE">Kerala Board of Higher Secondary Education</option>
+                        <option value="MSBHSE">Maharashtra Board (HSC)</option>
+                        <option value="GSEB_HSC">Gujarat Higher Secondary (GSEB HSC)</option>
+                        <option value="RBSE_12">Rajasthan Board (RBSE 12th)</option>
+                        <option value="MPBSE_12">Madhya Pradesh Board (MPBSE 12th)</option>
+                        <option value="UP_12">UP Board (12th)</option>
+                        <option value="BSEB_INT">BSEB Intermediate</option>
+                        <option value="WBCHSE">West Bengal Higher Secondary (WBCHSE)</option>
+                        <option value="CHSE">CHSE Odisha</option>
+                        <option value="PSEB_12">Punjab Board (PSEB 12th)</option>
+                        <option value="HBSE_12">Haryana Board (HBSE 12th)</option>
+                        <option value="JAC_INT">Jharkhand Intermediate (JAC)</option>
+                        <option value="CGBSE_12">CGBSE 12th</option>
+                        <option value="AHSEC">Assam AHSEC</option>
+                        <option value="UBSE_12">Uttarakhand Board 12th</option>
+                        <option value="HPBOSE_12">HP Board 12th</option>
+                        <option value="JKBOSE_12">JKBOSE 12th</option>
+                        <option value="GBSHSE_HSS">Goa HSSC</option>
+                        <option value="TBSE_12">Tripura 12th</option>
+                        <option value="COHSEM">Manipur COHSEM</option>
+                        <option value="MBOSE_HSSLC">Meghalaya HSSLC</option>
+                        <option value="NBSE_HSSLC">Nagaland HSSLC</option>
+                        <option value="MBSE_HSSLC">Mizoram HSSLC</option>
+                        <option value="SBSE_HS">Sikkim Higher Secondary</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Inter (%)</label>
+                    <input type="text" placeholder="Enter percentage" required />
+                </div>
+
+                
+                <div>
+                    <label>Graduation - College Name</label>
+                    <input type="text" placeholder="Enter graduation college" required />
+                </div>
+
+                <div>
+                    <label>Graduation completion state</label>
+                    <select required>
+                        <option value="">Select role</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="Arunachal Pradesh">Arunachal Pradesh</option>
+<option value="Assam">Assam</option>
+<option value="Bihar">Bihar</option>
+<option value="Chhattisgarh">Chhattisgarh</option>
+<option value="Goa">Goa</option>
+<option value="Gujarat">Gujarat</option>
+<option value="Haryana">Haryana</option>
+<option value="Himachal Pradesh">Himachal Pradesh</option>
+<option value="Jharkhand">Jharkhand</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Kerala">Kerala</option>
+<option value="Madhya Pradesh">Madhya Pradesh</option>
+<option value="Maharashtra">Maharashtra</option>
+<option value="Manipur">Manipur</option>
+<option value="Meghalaya">Meghalaya</option>
+<option value="Mizoram">Mizoram</option>
+<option value="Nagaland">Nagaland</option>
+<option value="Odisha">Odisha</option>
+<option value="Punjab">Punjab</option>
+<option value="Rajasthan">Rajasthan</option>
+<option value="Sikkim">Sikkim</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Telangana">Telangana</option>
+<option value="Tripura">Tripura</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Uttarakhand">Uttarakhand</option>
+<option value="West Bengal">West Bengal</option>
+
+<!-- Union Territories -->
+<option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+<option value="Chandigarh">Chandigarh</option>
+<option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+<option value="Delhi">Delhi</option>
+<option value="Jammu and Kashmir">Jammu and Kashmir</option>
+<option value="Ladakh">Ladakh</option>
+<option value="Lakshadweep">Lakshadweep</option>
+<option value="Puducherry">Puducherry</option>
+
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Graduation (%)</label>
+                    <input type="text" placeholder="Enter percentage" required />
+                </div>
+
+            </div>
+
+            <button type="submit">Register</button>
+
+            <div class="login-link">
+                Already have an account? <a href="#">Login</a>
+            </div>
+
+        </form>
+    </div>
+</body>
+</html>
