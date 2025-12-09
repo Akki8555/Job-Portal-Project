@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Applications - Job Portal</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f3f4f6;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .nav-link {
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-link:hover {
+      color: #2563eb !important;
+      transform: translateY(-2px);
+    }
+
+    .dropdown-toggle:hover {
+      background: #1e40af !important;
+    }
+
+    /* MAIN LAYOUT */
+    .content {
+      display: flex;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .main {
+      flex: 3;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .section-title span {
+      color: #2563eb;
+    }
+
+    /* JOB CARD */
+    .job-card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transition: 0.35s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+
+    .job-main {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .job-logo {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      font-size: 26px;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    /* Company logo colors */
+    .google { background: #4285f4; }
+    .facebook { background: #1877f2; }
+    .webflow { background: #4f46e5; }
+
+    .job-card:hover .job-logo {
+      transform: scale(1.12) rotate(-3deg);
+    }
+
+    .job-info-company {
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .job-info-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .job-tags {
+      margin-top: 4px;
+    }
+
+    .tag {
+      background: #e5e7eb;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-right: 6px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .tag:hover {
+      background: #d1d5db;
+      transform: translateY(-2px);
+    }
+
+    /* STATUS PILL */
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .status-pill:hover {
+      filter: brightness(0.9);
+      transform: translateY(-2px);
+    }
+
+    .status-applied { background: #e0f2fe; color:#0369a1; }
+    .status-review { background: #fef9c3; color:#854d0e; }
+    .status-shortlisted { background: #dcfce7; color:#166534; }
+    .status-rejected { background: #fee2e2; color:#b91c1c; }
+
+    /* SIDEBAR */
+    .sidebar {
+      flex: 1;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      height: fit-content;
+      transition: 0.3s;
+    }
+    .sidebar:hover {
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f3f4f6;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+    .search-box:hover {
+      background: #e5e7eb;
+      transform: scale(1.02);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      margin-left: 10px;
+    }
+    .search-box input:focus {
+      outline: none;
+    }
+
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .category-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .category-list li {
+      padding: 10px 8px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    .category-list li:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid d-flex justify-content-between">
+      <a class="navbar-brand text-primary" href="#">JobPortal</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100 d-flex justify-content-evenly">
+          <li class="nav-item"><a class="nav-link" href="/Home/sam.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="job_card.html">Jobs</a></li>
+          <li class="nav-item"><a class="nav-link active" href="applications.html">Your Applications</a></li>
+
+          <li class="nav-item">
+            <form class="d-flex">
+              <input class="form-control custom-focus" type="search" placeholder="Search" />
+              <button class="btn btn-outline-secondary" type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </form>
+          </li>
+
+          <li>
+            <div class="dropdown">
+              <a class="btn btn-secondary dropdown-toggle rounded-pill" href="#" data-bs-toggle="dropdown">
+                <i class="fa-solid fa-user fa-xl"></i>
+              </a>
+              <ul class="dropdown-menu pos text-center">
+                <li><a class="dropdown-item" href="#">Student Name</a></li>
+                <li><a class="dropdown-item" href="/Inner/profile.html">Profile</a></li>
+                <li><a class="dropdown-item" href="/Home/login.html">Log Out</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="app-shell">
+    <main class="content">
+
+      <!-- LEFT: APPLICATION LIST -->
+      <section class="main">
+        <h1 class="section-title">Your <span>applications</span></h1>
+
+        <div class="job-list">
+
+          <!-- Application Card 1 -->
+          <article class="job-card">
+            <div class="job-main">
+              <div class="job-logo google">G</div>
+              <div>
+                <div class="job-info-company">Google</div>
+                <div class="job-info-title">Senior Backend Engineer</div>
+                <div class="job-tags">
+                  <span class="tag">Development</span>
+                  <span class="tag tag-icon"><span>⏱</span> Full time</span>
+                </div>
+                <div class="mt-2">
+                  <span class="status-pill status-review">Under review</span>
+                </div>
+              </div>
+            </div>
+            <div class="job-side">
+              <span>Applied on July 18, 2020</span>
+            </div>
+          </article>
+
+          <!-- Application Card 2 -->
+          <article class="job-card">
+            <div class="job-main">
+              <div class="job-logo facebook">f</div>
+              <div>
+                <div class="job-info-company">Facebook</div>
+                <div class="job-info-title">ReactJS Developer</div>
+                <div class="job-tags">
+                  <span class="tag">Development</span>
+                  <span class="tag tag-icon"><span>⏱</span> Part time</span>
+                </div>
+                <div class="mt-2">
+                  <span class="status-pill status-shortlisted">Shortlisted</span>
+                </div>
+              </div>
+            </div>
+            <div class="job-side">
+              <span>Applied on July 5, 2020</span>
+            </div>
+          </article>
+
+          <!-- Application Card 3 -->
+          <article class="job-card">
+            <div class="job-main">
+              <div class="job-logo webflow">W</div>
+              <div>
+                <div class="job-info-company">Webflow</div>
+                <div class="job-info-title">Digital Marketing Specialist</div>
+                <div class="job-tags">
+                  <span class="tag">Marketing</span>
+                  <span class="tag tag-icon"><span>⏱</span> Full time</span>
+                </div>
+                <div class="mt-2">
+                  <span class="status-pill status-applied">Applied</span>
+                </div>
+              </div>
+            </div>
+            <div class="job-side">
+              <span>Applied on July 20, 2020</span>
+            </div>
+          </article>
+
+          <!-- Application Card 4 -->
+          <article class="job-card">
+            <div class="job-main">
+              <div class="job-logo facebook">f</div>
+              <div>
+                <div class="job-info-company">Facebook</div>
+                <div class="job-info-title">UI Designer</div>
+                <div class="job-tags">
+                  <span class="tag">Design</span>
+                  <span class="tag tag-icon"><span>⏱</span> Full time</span>
+                </div>
+                <div class="mt-2">
+                  <span class="status-pill status-rejected">Rejected</span>
+                </div>
+              </div>
+            </div>
+            <div class="job-side">
+              <span>Applied on July 1, 2020</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Search applications" />
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">Filter by status</div>
+          <ul class="category-list">
+            <li><span>All</span> <span class="icon">→</span></li>
+            <li><span>Applied</span> <span class="icon">→</span></li>
+            <li><span>Under review</span> <span class="icon">→</span></li>
+            <li><span>Shortlisted</span> <span class="icon">→</span></li>
+            <li><span>Rejected</span> <span class="icon">→</span></li>
+          </ul>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/b19def5c8c.js" crossorigin="anonymous"></script>
+</body>
+</html>

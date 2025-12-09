@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Card</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: #f5f7fb;
+        color: #222;
+        line-height: 1.5;
+      }
+
+      #main {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .box {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e5e7eb;
+      }
+
+      /* TOP CARD */
+      #jobmain {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+      }
+
+      #job {
+        flex: 1;
+        min-width: 0;
+      }
+
+      #companyname h1 {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+      }
+
+      .job-meta {
+        font-size: 0.9rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: #4b5563;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #eef2ff;
+        font-size: 0.8rem;
+      }
+
+      #logo {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-end;
+        min-width: 140px;
+      }
+
+      #companylogo {
+        height: 64px;
+        width: 64px;
+        border-radius: 16px;
+        object-fit: cover;
+        border: 1px solid #e5e7eb;
+      }
+
+      #logo i {
+        font-size: 0.9rem;
+        color: #6b7280;
+      }
+
+      .job-code {
+        font-size: 0.8rem;
+        color: #9ca3af;
+      }
+
+      button.apply-btn {
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 600;
+        background: #1d4ed8;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+
+      button.apply-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+        background: #1e40af;
+      }
+
+      button.apply-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+      }
+
+      /* BOTTOM CARD */
+      #highlights {
+        background-color: #eff6ff;
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+      }
+
+      #highlights h2 {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+
+      #highlights p {
+        font-size: 0.9rem;
+        color: #374151;
+      }
+
+      .highlights-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        margin-top: 8px;
+      }
+
+      .highlights-item {
+        font-size: 0.85rem;
+      }
+
+      .highlights-label {
+        font-weight: 600;
+      }
+
+      .box.two h2 {
+        margin-bottom: 8px;
+      }
+
+      .box.two h5 {
+        margin: 8px 0;
+        font-size: 1rem;
+      }
+
+      .box.two h6 {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin: 4px 0;
+      }
+
+      .box.two h4 {
+        margin-top: 10px;
+        font-size: 0.95rem;
+      }
+
+      .description-text {
+        font-size: 0.9rem;
+        color: #374151;
+        margin: 6px 0 10px 0;
+      }
+
+      .requirements-list {
+        font-size: 0.9rem;
+        margin-left: 18px;
+        margin-top: 6px;
+        color: #374151;
+      }
+
+      .requirements-list li {
+        margin-bottom: 4px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        #main {
+          margin: 24px auto;
+        }
+
+        #jobmain {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        #logo {
+          align-items: flex-start;
+          width: 100%;
+        }
+
+        button.apply-btn {
+          width: 100%;
+          text-align: center;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .box {
+          padding: 14px 12px;
+        }
+
+        #companyname h1 {
+          font-size: 1.25rem;
+        }
+
+        .job-meta {
+          font-size: 0.8rem;
+        }
+
+        #highlights h2 {
+          font-size: 1rem;
+        }
+
+        .description-text,
+        .box.two h6,
+        .box.two h4 {
+          font-size: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <!-- TOP SUMMARY CARD -->
+      <div class="box one">
+        <div id="jobmain">
+          <div id="job">
+            <div id="companyname">
+              <!-- Title -->
+              <h1>Software Engineer - Backend</h1>
+              <!-- e.g. ${Title} -->
+            </div>
+
+            <div class="job-meta">
+              <!-- ExperienceLevel -->
+              <span class="badge">Entry Level (0–1 yrs)</span>
+              <!-- Package -->
+              <span class="badge">₹ 4–6 LPA</span>
+              <!-- Location -->
+              <span class="badge">Bangalore, India</span>
+              <!-- workType / EmployementType -->
+              <span class="badge">Full-time · Hybrid</span>
+            </div>
+          </div>
+
+          <div id="logo">
+            <!-- Company -->
+            <p><i>Acme Technologies Pvt. Ltd.</i></p>
+            <!-- e.g. ${Company} -->
+
+            <!-- Optional logo -->
+            <!--
+            <img
+              src="company-logo.png"
+              alt="companylogo"
+              id="companylogo"
+            />
+            -->
+
+            <!-- Job Code -->
+            <span class="job-code">Job Code: SEB-2025</span>
+            <!-- e.g. ${Code} -->
+
+            <button class="apply-btn">Apply Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAIL CARD -->
+      <div class="box two">
+        <div id="highlights">
+          <h2>Job Highlights</h2>
+          <div class="highlights-grid">
+            <div class="highlights-item">
+              <span class="highlights-label">Employment Type: </span>
+              Permanent · Full-time
+              <!-- ${EmployementType} -->
+            </div>
+            <div class="highlights-item">
+              <span class="highlights-label">Work Type: </span>
+              Hybrid (2 days WFH)
+              <!-- ${workType} -->
+            </div>
+            <div class="highlights-item">
+              <span class="highlights-label">Experience Level: </span>
+              0–1 years
+              <!-- ${ExperienceLevel} -->
+            </div>
+            <div class="highlights-item">
+              <span class="highlights-label">Location: </span>
+              Bangalore, India
+              <!-- ${Location} -->
+            </div>
+          </div>
+        </div>
+
+        <h2>Job Description</h2>
+        <h5>About the Role</h5>
+        <!-- Description -->
+        <p class="description-text">
+          You will be part of a fast-paced engineering team building scalable
+          backend services, collaborating with product and frontend teams to
+          ship features that impact thousands of users.
+          <!-- ${Description} -->
+        </p>
+
+        <!-- Requirements -->
+        <h6><strong>Requirements:</strong></h6>
+        <ul class="requirements-list">
+          <li>Solid understanding of Java / Spring Boot</li>
+          <li>Good problem-solving and data structures knowledge</li>
+          <li>Familiarity with REST APIs and databases</li>
+          <li>Strong communication and willingness to learn</li>
+          <!-- Map from ${Requirements} (split by line/CSV in backend) -->
+        </ul>
+
+        <h6>
+          <strong>Designation:</strong>
+          Software Engineer - Backend
+          <!-- ${Title} / designation -->
+        </h6>
+        <h6>
+          <strong>Qualifications:</strong>
+          Any Graduate in Computer Science or related field
+        </h6>
+        <h4>
+          Years of experience: 0 to 1 years
+          <!-- ${ExperienceLevel} -->
+        </h4>
+      </div>
+    </div>
+  </body>
+</html>
